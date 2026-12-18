@@ -11,7 +11,7 @@ const ProductSection = ({ id }) => {
     const {
         token: { colorBgContainer },
     } = theme.useToken();
-    const { data } = useApiRequest(`http://localhost:8000/product/${id}`);
+    const { data } = useApiRequest(`http://127.0.0.1:8000/product/${id}`);
 
     return (
         <Sider
@@ -23,7 +23,7 @@ const ProductSection = ({ id }) => {
             }}
         >
             <Content className='sider' >
-                <Title level={3} style={{ color: 'white' }}>PRODUCT</Title>
+                <Title level={3} style={{ color: 'white' }}>Products</Title>
                 <hr style={{ width: '100%', color: 'white' }} />
             </Content>
 
@@ -31,12 +31,12 @@ const ProductSection = ({ id }) => {
                 <Space direction="vertical" size={20}>
                     {data && data.map((item) => (
                         item.productList.map((product) => (
-                            <Card
+                            <Card key={product._id}
                                 style={{ width: '260px' }}
                                 cover={<img alt={product.name} src={product.imageLink} />}
                                 actions={[
                                     <a href={product.link} key={product.link} target="_blank" rel='noreferrer' style={{ color: 'black', fontSize: '16px' }}>
-                                        <ShoppingCartOutlined /> Buy!
+                                        <ShoppingCartOutlined /> View product
                                     </a>,
                                 ]}
                             >

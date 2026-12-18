@@ -1,75 +1,33 @@
-# Tokopedia Play React Clone
+# Tokopedia Play · Video shopping prototype
 
-This project is a Tokopedia Play clone built using ReactJS and the Ant Design UI component library and deployed on Netlify. This app is made as a final term assignment for GIGIH 3.0 FUllstack Track. The application allows users to watch videos, view video details, comment on videos, and more. This app is connected to this [Tokopedia Play backend API server](https://github.com/rizkyyusfian/tokopediaplay/tree/master).
+A GIGIH 3.0 Fullstack Track assignment built with React, Ant Design and a local Express API. Search videos, open a product list and post comments on desktop or mobile.
 
-## Features Implemented
+![Desktop view](docs/desktop.png)
 
-- **Home Page:** Displays a list of videos with thumbnails fetched from the backend API Server.
-- **Video Detail Page:** Displays detailed information about a selected video.
-- **Login Page:** Users can log in using the provided credentials.
-- **Commenting System:** Users can submit comments using input name and comment. additionally, when the user logged in, the input name automatically uses the user credential.
-- **BONUS FEATURE**:
-  - **Search Video:** Allows users to search for videos using keywords on the home page.
-  - **User Profile:** Displays user profile photo and name in the top right corner.
+[Mobile screenshot](docs/mobile.png)
 
-## Components and Libraries Used
+## Run locally
 
-- ReactJS: A JavaScript library for building user interfaces.
-- Ant Design: A popular UI library for React applications.
-- React Router: Used for handling routing within the application.
+Start [the paired API](https://github.com/rizkyyusfian/tokopediaplay) with local MongoDB on port 27018. In the API directory, run `node demo.cjs` once for sample data. In this frontend directory, use Node 24 and Python 3.
 
-## Deployment
-
-The application is deployed on **Netlify** using [deploy-netlify branch](https://github.com/rizkyyusfian/tokopediaplay-react/tree/deploy-netlify). You can access the deployed app using the following link: [App Link](https://tokopediaplay-react.netlify.app/).
-
-[![Netlify Status](https://api.netlify.com/api/v1/badges/47c648e9-ede3-4ac8-a2a0-6a3cd9e35f18/deploy-status)](https://app.netlify.com/sites/tokopediaplay-react/deploys)
-
-## How to Run Locally
-To run the Tokopedia Play React Clone locally, follow these steps:
-
-Clone the project. Make sure that you clone the **master** branch
-
-```
-  git clone https://github.com/rizkyyusfian/tokopediaplay-react.git
+```sh
+npm ci --ignore-scripts
+npm run build
+python3 -m http.server 3102 --bind 127.0.0.1 -d build
 ```
 
-Go to the project directory
+Open [the local demo](http://127.0.0.1:3102/). Both desktop and mobile views were checked in Chrome. This prototype uses the legacy Create React App toolchain and still has build warnings.
 
-```
-  cd tokopediaplay-react
-```
+## Try it
 
-Install dependencies
+Search for **Melati**, open the video and post a sample comment as a guest. To try login, create a synthetic user through the API registration route. The browser keeps the returned profile in session storage. Comments are public and their display names are editable. Login alone cannot establish comment ownership.
 
-```
-  npm install
-```
-
-Start the server
-
-```
-  npm start
-```
-
-The app can be accessed at `http://localhost:3000`.
-
-## Additional Notes
-**List of user accounts used for login:**
-```
-email: windah@gmail.com
-password: windah123
-```
-
-```
-email: lisa@gmail.com
-password: lisa123
-```
-
-```
-email: sammy@gmail.com
-password: sammy123
-```
+The three sample cards use an example YouTube embed and placeholder product links. Watching video requires internet access. The UI has no checkout. Under the simple static server, start at the home page and use in-app navigation. Refreshing a nested URL requires a server with SPA fallback. Direct video links without navigation state return home.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE)
+
+## Author
+
+Muhammad Rizky Yusfian Yusuf ([@rizkyyusfian](https://github.com/rizkyyusfian)). [MIT](LICENSE) covers original contributions only. Third-party assets, datasets and dependencies retain their own terms.

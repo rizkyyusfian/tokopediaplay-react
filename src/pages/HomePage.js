@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Layout, Input } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import HeaderComponent from '../components/layouts/HeaderComponent';
@@ -9,59 +9,26 @@ import '../styles/pages/homepage.css';
 const { Content } = Layout;
 
 function HomePage() {
-    const { data } = useApiRequest('http://localhost:8000/');
     const [searchQuery, setSearchQuery] = useState('');
-    const [videos, setVideos] = useState(null);
-
-    const handleSearch = (event) => {
-        setSearchQuery(event.target.value);
-    };
-
-    const handleSearchQuery = async () => {
-        try {
-            const response = await fetch('http://localhost:8000/search?q=' + searchQuery);
-            if (response.ok) {
-                const data = await response.json();
-                setVideos(data);
-            }
-        } catch (error) {
-            console.log(error);
-        }
-    };
-
-    useEffect(() => {
-        handleSearchQuery();
-    });
+    const query = searchQuery.trim();
+    const { data, error } = useApiRequest('http://127.0.0.1:8000/' + (query ? 'search?q=' + encodeURIComponent(query) : ''));
+    const handleSearch = event => setSearchQuery(event.target.value);
 
     return (
-        <Layout>
+        <Layout className="catalog">
             <HeaderComponent />
             <div className='content-search'>
-                <Input name='search' onChange={handleSearch} value={searchQuery} size="large" placeholder="large size" prefix={<SearchOutlined />} allowClear style={{ width: '500px' }} />
+                <div><h1>Shop by video</h1><p>Watch a demo, browse products and join the conversation.</p></div>
+                <Input aria-label="Search videos" name='search' onChange={handleSearch} value={searchQuery} size="large" placeholder="Search videos" prefix={<SearchOutlined />} allowClear  />
             </div>
             <Content className='content-content'>
                 <div className='content-content-card'>
-                    {searchQuery ?
-                        videos && videos.videoList.map((video) => (
-                            <VideoCard
-                                id={video._id}
-                                key={video._id}
-                                title={video.title}
-                                image={video.imageThumbnailUrl}
-                                link={video.videoUrl}
-                            />
-                        ))
-                        :
-                        data && data.videoList.map((video) => (
-                            <VideoCard
-                                id={video._id}
-                                key={video._id}
-                                title={video.title}
-                                image={video.imageThumbnailUrl}
-                                link={video.videoUrl}
-                            />
-                        ))
-                    }
+                    {data?.videoList?.length === 0 && <p role="status">{query ? 'No matches. Try a shorter search.' : 'No videos yet. Run the API demo seed to add samples.'}</p>}
+                    {error && <p role="alert">Could not reach the video API.</p>}
+                    {data?.videoList?.map(video => (
+                        <VideoCard id={video._id} key={video._id} title={video.title}
+                            image={video.imageThumbnailUrl} link={video.videoUrl} />
+                    ))}
                 </div>
             </Content>
             <FooterComponent />

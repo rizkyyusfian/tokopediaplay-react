@@ -10,7 +10,7 @@ const useAuth = () => {
         // You can perform API calls here to authenticate the user
         // For example:
         try {
-            const response = await fetch('http://localhost:8000/login', {
+            const response = await fetch('http://127.0.0.1:8000/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -22,15 +22,12 @@ const useAuth = () => {
                 const userData = await response.json();
                 setUser(userData);
                 setError(null);
-                console.log(userData);
                 sessionStorage.setItem('user', JSON.stringify(userData));
             } else {
                 setError('Invalid credentials');
-                console.log(error);
             }
         } catch (error) {
             setError('An error occurred');
-            console.log(error);
         }
     };
 

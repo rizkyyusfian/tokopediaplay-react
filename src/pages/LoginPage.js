@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, Space } from 'antd';
 import useAuth from '../hooks/useAuth';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import '../styles/pages/loginpage.css';
 
 const LoginPage = () => {
@@ -12,7 +12,6 @@ const LoginPage = () => {
     const onFinish = (values) => {
         const { email, password } = values;
         login(email, password);
-        console.log('Received values of form: ', values);
     };
 
     useEffect(() => {
@@ -29,7 +28,7 @@ const LoginPage = () => {
                 initialValues={{ remember: true, }}
                 onFinish={onFinish}
             >
-                <h1 className="login-title">LOG IN</h1>
+                <h1 className="login-title">Log in</h1>
                 {error && <p className="error-message"><span style={{color: 'red'}}>*</span>{error}</p>}
                 <Form.Item
                     name="email"
@@ -40,7 +39,7 @@ const LoginPage = () => {
                         },
                     ]}
                 >
-                    <Input prefix={<UserOutlined />} placeholder="email" />
+                    <Input aria-label="Email" autoComplete="username" prefix={<UserOutlined />} placeholder="email" />
                 </Form.Item>
                 <Form.Item
                     name="password"
@@ -51,13 +50,14 @@ const LoginPage = () => {
                         },
                     ]}
                 >
-                    <Input prefix={<LockOutlined />} type="password" placeholder="Password" />
+                    <Input aria-label="Password" autoComplete="current-password" prefix={<LockOutlined />} type="password" placeholder="Password" />
                 </Form.Item>
                 <Form.Item>
                     <Space size='small'>
                         <Button type="primary" htmlType="submit" ghost>Log in</Button>
                     </Space>
                 </Form.Item>
+            <Link style={{color:'white'}} to="/">Back to videos</Link>
             </Form>
         </div>
     );

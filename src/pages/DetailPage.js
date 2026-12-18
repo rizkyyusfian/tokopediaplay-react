@@ -3,19 +3,20 @@ import HeaderComponent from '../components/layouts/HeaderComponent';
 import CommentSection from '../components/detailPageComponent/CommentSection';
 import ProductSection from '../components/detailPageComponent/ProductSection';
 import { Layout } from 'antd';
-import { useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import '../styles/pages/detailpage.css'
 const { Content } = Layout;
 
 function DetailPage() {
     const location = useLocation();
+    if (!location.state?.link) return <Navigate to="/" replace />;
     const { id, title, link } = location.state;
     const videoId = link.substring(link.lastIndexOf('/') + 1)
 
     return (
         <Layout className='layout'>
             <HeaderComponent />
-            <Layout>
+            <Layout className="watch">
                 <ProductSection id={id} />
                 <Content className='content-iframe'>
                     <h1 style={{ color: 'white' }}>{title}</h1>
